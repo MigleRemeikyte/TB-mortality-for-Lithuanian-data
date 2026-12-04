@@ -230,14 +230,20 @@ ggplot(
     stat = "count", 
     aes(label = after_stat(count)), 
     vjust = -0.5,   
-    size = 3  
+    size = 4  
   ) +
   labs(
     #title = str_wrap("Distribution of Patients across ICD-10 TB Diagnosis Categories", width = 45),
     x = "ICD-10 diagnosis code for TB",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 
@@ -256,14 +262,20 @@ ggplot(
     stat = "count",
     aes(label = after_stat(count)),
     vjust = -0.5,    
-    size = 3             
+    size = 4             
   ) +
   labs(
     #title = str_wrap("Distribution of Patients across Daily Cigarette Consumption Categories", width = 45),
-    x = "Daily cigarette consumption category",
+    x = "Daily cigarette consumption\ncategory",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 
@@ -279,14 +291,20 @@ ggplot(
     stat = "count",
     aes(label = after_stat(count)),
     vjust = -0.5, 
-    size = 3               
+    size = 4               
   ) + 
   labs(
     #title = str_wrap("Distribution of Patients across Smoking Duration Categories", width = 45),
     x = "Smoking duration category",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 
@@ -303,14 +321,20 @@ ggplot(
     stat = "count",
     aes(label = after_stat(count)),
     vjust = -0.5,            
-    size = 3                 
+    size = 4                 
   ) +
   labs(
     #title = str_wrap("Distribution of Patients across Alcohol Consumption Categories", width = 45),
     x = "Alcohol consumption category",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 
@@ -328,15 +352,21 @@ ggplot(
     stat = "count",
     aes(label = after_stat(count)),
     vjust = -0.5,
-    size = 3
+    size = 4
   ) +
   labs(
     #title = str_wrap("Distribution of Patients by Tuberculosis-attributed Mortality", width = 50),
     x = "Tuberculosis-attributed mortality",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
   theme(legend.position = "none") +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 
@@ -355,11 +385,19 @@ ggplot(
   geom_bar(position = "fill") +
   labs(
     #title = str_wrap("Tuberculosis Mortality Proportion by Daily Cigarette Consumption", width = 45),
-    x = "Daily cigarette consumption category",
+    x = "Daily cigarette consumption\ncategory",
     y = "Proportion",
     fill = "Died from tuberculosis"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 1) +
+  theme(
+  axis.text.x = element_text(size = 13),
+  axis.text.y = element_text(size =13),
+  axis.title.x = element_text(size = 15),
+  axis.title.y = element_text(size = 15),
+  legend.title = element_text(size = 13),
+  legend.text = element_text(size = 11)
+)
 
 
 # 7. Mortality proportion by smoking duration
@@ -379,7 +417,15 @@ ggplot(
     y = "Proportion",
     fill = "Died from tuberculosis"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 1) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15),
+    legend.title = element_text(size = 13),
+    legend.text = element_text(size = 11)
+  )
 
 
 # 8. Mortality proportion by alcohol consumption
@@ -396,11 +442,19 @@ ggplot(
   geom_bar(position = "fill") +
   labs(
     #title = str_wrap("Tuberculosis Mortality Proportion by Alcohol Consumption", width = 45),
-    x = "Alcohol consumption category",
+    x = "    Alcohol consumption category",
     y = "Proportion",
     fill = "Died from tuberculosis"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 1) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15),
+    legend.title = element_text(size = 13),
+    legend.text = element_text(size = 11)
+  )
 
 
 # 9. Mortality proportion by TB diagnosis code
@@ -416,11 +470,19 @@ ggplot(
   geom_bar(position = "fill") +
   labs(
     #title = str_wrap("Tuberculosis Mortality Proportion by ICD-10 TB Diagnosis Category", width = 45),
-    x = "ICD-10 TB diagnosis category",
+    x = "   ICD-10 TB diagnosis category",
     y = "Proportion",
     fill = "Died from tuberculosis"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 1) +
+  theme(
+    axis.text.x = element_text(size = 13, angle = 30, hjust = 1, vjust = 1),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15),
+    legend.title = element_text(size = 13),
+    legend.text = element_text(size = 11)
+  )
 
 #10. Distribution of genders
 ggplot(
@@ -432,14 +494,20 @@ ggplot(
     stat = "count", 
     aes(label = after_stat(count)), 
     vjust = -0.5,   
-    size = 3  
+    size = 4  
   ) +
   labs(
     #title = str_wrap("Distribution of Patient genders", width = 45),
-    x = "Gender",
+    x = "Sex",
     y = "Number of patients"
   ) +
-  theme_minimal() +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15)
+  ) +
   scale_y_continuous(expand = expansion(mult = c(0, 0.1)))
 
 #11.  Mortality proportion by gender
@@ -454,10 +522,19 @@ ggplot(
   geom_bar(position = "fill") +
   labs(
     #title = str_wrap("Tuberculosis Mortality Proportion accross patient genders", width = 45),
-    x = "Gender",
+    x = "Sex",
     y = "Proportion",
     fill = "Died from tuberculosis"
   ) +
-  theme_minimal()
+  theme_minimal(base_size = 1) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size =13),
+    axis.title.x = element_text(size = 15),
+    axis.title.y = element_text(size = 15),
+    legend.title = element_text(size = 13),
+    legend.text = element_text(size = 11)
+  )
+
 
 
